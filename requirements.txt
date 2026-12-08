@@ -1,0 +1,3 @@
+streamlit==1.40.1
+certifi
+openai>=2,<3

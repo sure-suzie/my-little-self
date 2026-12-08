@@ -1,0 +1,33 @@
+<script>
+  const host = window.parent;
+  const page = host.document;
+  const reducedMotion = host.matchMedia('(prefers-reduced-motion: reduce)');
+  const sendButton = page.querySelector('.st-key-demo_workspace [data-testid="stChatInputSubmitButton"]');
+  sendButton?.setAttribute('aria-label', '发送消息');
+
+  function useRoom(event) {
+    const control = event.target.closest('.demo-room-archive, .demo-room-actor');
+    if (!control) return;
+
+    if (control.matches('.demo-room-archive')) {
+      const summary = page.querySelector('.st-key-demo_room_profile details > summary');
+      if (!summary) return;
+      if (!summary.parentElement.open) summary.click();
+      summary.focus({preventScroll: true});
+      summary.scrollIntoView({block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    } else if (!reducedMotion.matches) {
+      control.classList.add('is-strolling');
+    }
+  }
+
+  function finishStroll(event) {
+    if (event.animationName === 'room-stroll') event.target.classList.remove('is-strolling');
+  }
+
+  page.addEventListener('click', useRoom);
+  page.addEventListener('animationend', finishStroll);
+  window.addEventListener('pagehide', () => {
+    page.removeEventListener('click', useRoom);
+    page.removeEventListener('animationend', finishStroll);
+  }, {once: true});
+</script>

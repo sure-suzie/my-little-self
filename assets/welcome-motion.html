@@ -1,0 +1,38 @@
+<script>
+  const host = window.parent;
+  const page = host.document;
+  const jar = page.querySelector('.st-key-demo_welcome .demo-star-jar');
+  const reducedMotion = host.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  let replaying = false;
+
+  function animateStart(event) {
+    const start = event.target.closest('.st-key-demo_welcome .st-key-demo_start button');
+    if (!start || !jar?.isConnected || replaying || reducedMotion.matches) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (jar.classList.contains('is-opening')) return;
+
+    jar.classList.add('is-opening');
+    start.setAttribute('aria-disabled', 'true');
+    timer = host.setTimeout(() => {
+      start.removeAttribute('aria-disabled');
+      if (!start.isConnected) return;
+      // Hand both pointer and keyboard activation back to the original widget.
+      replaying = true;
+      start.click();
+      replaying = false;
+      timer = undefined;
+    }, 840);
+  }
+
+  if (jar) {
+    page.addEventListener('click', animateStart, true);
+    jar.dataset.animationReady = 'true';
+  }
+  window.addEventListener('pagehide', () => {
+    page.removeEventListener('click', animateStart, true);
+    if (timer !== undefined) host.clearTimeout(timer);
+  }, {once: true});
+</script>

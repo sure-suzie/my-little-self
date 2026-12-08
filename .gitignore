@@ -1,0 +1,29 @@
+# Local model credentials and environment files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/secrets.*.toml
+!.streamlit/secrets.example.toml
+*.pem
+*.key
+
+# Personal data, runtime output and local environments
+data/
+logs/
+backups/
+references/
+reports/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

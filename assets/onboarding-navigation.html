@@ -1,0 +1,33 @@
+<script>
+  // Streamlit 1.40 writes text edits after blur. Let the edit commit before
+  // a click from the active field submits the same form.
+  const host = window.parent.document;
+  const editable = ':is(.st-key-demo_archive_setup, .st-key-demo_role_name_form)';
+  const submit = editable + ' [data-testid="stFormSubmitButton"] button';
+  let editing = null;
+
+  function noteEditor(event) {
+    const button = event.target.closest(submit);
+    const field = host.activeElement;
+    editing = button && field?.matches(editable + ' :is(textarea, input[type="text"])') ? {button, field} : null;
+  }
+
+  function submitAfterBlur(event) {
+    const current = editing;
+    editing = null;
+    if (!current || !current.button.contains(event.target)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    current.field.blur();
+    window.parent.requestAnimationFrame(() => window.parent.requestAnimationFrame(() => {
+      if (current.button.isConnected) current.button.click();
+    }));
+  }
+
+  host.addEventListener('pointerdown', noteEditor, true);
+  host.addEventListener('click', submitAfterBlur, true);
+  window.addEventListener('pagehide', () => {
+    host.removeEventListener('pointerdown', noteEditor, true);
+    host.removeEventListener('click', submitAfterBlur, true);
+  }, {once: true});
+</script>

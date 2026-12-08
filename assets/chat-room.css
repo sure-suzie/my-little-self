@@ -1,0 +1,374 @@
+[data-testid="stAppViewContainer"]:has(.st-key-demo_workspace) {
+  background: var(--archive-sky);
+}
+
+[data-testid="stMainBlockContainer"]:has(.st-key-demo_workspace) {
+  max-width: 94rem;
+  padding: 1.4rem clamp(1rem, 3.1vw, 2.8rem) 2.35rem;
+}
+
+[data-testid="stMainBlockContainer"]:has(.st-key-demo_workspace) .st-key-demo_header {
+  border-color: #76669a35;
+  padding-bottom: .65rem;
+}
+
+[data-testid="stMainBlockContainer"]:has(.st-key-demo_workspace) :is(.demo-brand, .st-key-demo_back button) {
+  color: var(--archive-ink);
+}
+
+[data-testid="stMainBlockContainer"]:has(.st-key-demo_workspace) .st-key-demo_back button {
+  border-color: #8877b4;
+  border-radius: 3px;
+  background: #f8f2ff;
+}
+
+.st-key-demo_workspace {
+  --room-radius: 6px;
+  --room-bubble: #f0e8ff;
+  --room-adult-bubble: #fbe6ef;
+  padding-top: .62rem;
+}
+
+.st-key-demo_workspace .demo-section-title {
+  color: var(--archive-ink);
+  font: 400 clamp(1.05rem, 2vw, 1.42rem)/1.35 "Archive Pixel", var(--demo-sans);
+  text-shadow: 1px 1px #f9f0ff;
+}
+
+.st-key-demo_workspace .demo-art {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.st-key-demo_workspace .demo-artwork {
+  overflow: visible;
+  aspect-ratio: 1;
+  background: transparent;
+}
+
+.st-key-demo_workspace .demo-room-image,
+.st-key-demo_workspace .demo-room-child,
+.demo-room-archive img {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.demo-room-actor,
+.demo-room-archive {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.demo-room-actor {
+  left: 49.3%;
+  bottom: 27%;
+  width: 8.25%;
+  transform: translateX(-50%);
+}
+
+.st-key-demo_workspace .demo-room-actor .demo-room-child {
+  position: static;
+  display: block;
+  width: 100%;
+  transform: none;
+  animation: room-idle 3.7s steps(1, end) infinite;
+}
+
+.demo-room-actor .demo-room-name {
+  left: 50%;
+  bottom: 0;
+  width: max-content;
+  max-width: min(11rem, 42vw);
+  border-color: #a995c8;
+  border-radius: 3px;
+  background: #fffcf9;
+  color: var(--archive-ink);
+  box-shadow: 0 2px 0 #a18ab666;
+}
+
+.demo-room-actor.is-strolling {
+  animation: room-stroll .94s steps(2, end);
+}
+
+.demo-room-archive {
+  left: 44%;
+  bottom: 61.6%;
+  width: 6.8%;
+  min-width: 28px;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 5px #ffe69bce);
+}
+
+.demo-room-archive img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demo-room-archive::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 27%;
+  width: 46%;
+  height: 11%;
+  background: linear-gradient(#f2c497 50%, #9b654e 51%);
+  clip-path: polygon(12% 0, 88% 0, 88% 20%, 100% 20%, 100% 75%, 87% 75%, 87% 100%, 13% 100%, 13% 75%, 0 75%, 0 20%, 12% 20%);
+}
+
+.demo-room-archive:hover { filter: drop-shadow(0 0 8px #fff2ac); }
+
+.st-key-demo_workspace :is(button, summary):focus-visible {
+  outline: 2px solid var(--archive-line);
+  outline-offset: 3px;
+}
+
+.st-key-demo_workspace .st-key-demo_conversation {
+  position: relative;
+  isolation: isolate;
+  gap: .85rem;
+  padding: 0 clamp(.84rem, 1.55vw, 1.28rem) 1rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 0 #8d79b9) drop-shadow(0 10px 16px #57447d28);
+}
+
+.st-key-demo_workspace .st-key-demo_conversation::before,
+.st-key-demo_workspace .st-key-demo_conversation::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--archive-edge);
+}
+
+.st-key-demo_workspace .st-key-demo_conversation::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--archive-line);
+}
+
+.st-key-demo_workspace .st-key-demo_conversation::after {
+  inset: 3px;
+  z-index: -1;
+  background: linear-gradient(155deg, var(--archive-paper), #fff5fa);
+}
+
+.st-key-demo_workspace .demo-chat-heading {
+  position: relative;
+  min-height: 4.8rem;
+  padding: .8rem .18rem .65rem;
+  border: 0;
+  isolation: isolate;
+  color: var(--archive-ink);
+  font-size: 1.08rem;
+}
+
+.st-key-demo_workspace .demo-chat-heading::before {
+  content: "";
+  position: absolute;
+  inset: 3px calc(3px - clamp(.84rem, 1.55vw, 1.28rem)) 0;
+  z-index: -1;
+  border-bottom: 2px solid #8d79bc;
+  background: linear-gradient(100deg, #e6dcff, #ddd0f3);
+  box-shadow: inset 0 -3px 0 #f7ebfb;
+  clip-path: polygon(0 20px, 6px 20px, 6px 12px, 15px 12px, 15px 5px, 24px 5px, 24px 0, calc(100% - 29px) 0, calc(100% - 29px) 5px, calc(100% - 17px) 5px, calc(100% - 17px) 11px, calc(100% - 7px) 11px, calc(100% - 7px) 20px, 100% 20px, 100% 100%, 0 100%);
+}
+
+.st-key-demo_workspace .demo-chat-portrait {
+  border: 1px solid #a992c5;
+  border-radius: var(--room-radius);
+  background: #fff3fc;
+  box-shadow: inset 0 -2px 0 #decdf5, 0 2px 0 #a58bc4;
+}
+
+.st-key-demo_workspace .demo-chat-age {
+  padding: .22rem .48rem;
+  border: 1px solid #ae9ad1;
+  border-radius: 3px;
+  background: #fdf6ff;
+  color: #554077;
+}
+
+.st-key-demo_workspace .st-key-demo_conversation [data-testid="stVerticalBlockBorderWrapper"]:has(.st-key-demo_log) {
+  height: clamp(18rem, 43svh, 25rem);
+  max-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #b9a5d6 transparent;
+}
+
+.st-key-demo_workspace .st-key-demo_log {
+  gap: .68rem;
+  padding: .04rem .2rem .2rem .05rem;
+}
+
+.st-key-demo_workspace .demo-empty-portrait {
+  border: 1px solid #cab9e4;
+  border-radius: var(--room-radius);
+  background: var(--room-bubble);
+  box-shadow: 0 3px 0 #d6c7ec;
+}
+
+.st-key-demo_workspace .demo-empty p { font-family: var(--demo-sans); color: var(--archive-ink); }
+
+.st-key-demo_workspace .st-key-demo_log [data-testid="stChatMessage"] {
+  min-width: 0;
+  padding: .7rem .72rem;
+  border: 1px solid #d4c4ee;
+  border-radius: var(--room-radius);
+  background: var(--room-bubble);
+  box-shadow: 0 2px 0 #ded1f1;
+  animation: room-message-arrive .22s ease-out;
+}
+
+.st-key-demo_workspace .st-key-demo_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  border-color: #eab9ce;
+  background: var(--room-adult-bubble);
+  box-shadow: 0 2px 0 #edd0df;
+}
+
+.st-key-demo_workspace .st-key-demo_log img[alt="assistant avatar"],
+.st-key-demo_workspace .st-key-demo_log [data-testid="stChatMessageAvatarUser"] {
+  border-radius: 4px;
+  background: #e7d9f8;
+  color: #624681;
+}
+
+.st-key-demo_workspace .st-key-demo_log img[alt="assistant avatar"] {
+  image-rendering: pixelated;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.st-key-demo_workspace .st-key-demo_log [data-testid="stChatMessageAvatarUser"] { background: #f2cfe4; }
+.st-key-demo_workspace .st-key-demo_log [data-testid="stText"] { max-width: 100%; }
+.st-key-demo_workspace .st-key-demo_log .demo-message-name { color: #594674; font-weight: 650; }
+
+.st-key-demo_room_profile :is(details, summary) {
+  border-radius: var(--room-radius);
+  color: var(--archive-ink);
+}
+
+.st-key-demo_room_profile details {
+  border: 1px solid #b29acb;
+  background: var(--archive-field);
+  box-shadow: 0 2px 0 #dbccec;
+}
+
+.st-key-demo_room_profile summary {
+  min-height: 2.5rem;
+  background: #f7eefb;
+  font-weight: 650;
+}
+
+.st-key-demo_workspace :is(.st-key-demo_reset, .st-key-demo_retry) button {
+  border: 2px solid var(--archive-line);
+  border-radius: 3px;
+  background: #e9dfff;
+  color: var(--archive-ink);
+  box-shadow: 0 3px 0 #a28bc6;
+}
+
+.st-key-demo_workspace .st-key-demo_reset button:disabled { opacity: .62; }
+
+.st-key-demo_workspace [data-testid="stChatInput"] {
+  border: 1px solid #937cba;
+  border-radius: var(--room-radius);
+  background: #fbf0fc;
+  box-shadow: 0 2px 0 #d9c7eb;
+}
+
+.st-key-demo_workspace [data-testid="stChatInput"] :is([data-baseweb="textarea"], [data-baseweb="base-input"], textarea) {
+  background: transparent;
+}
+
+.st-key-demo_workspace [data-testid="stChatInput"] textarea {
+  color: var(--archive-ink);
+}
+
+.st-key-demo_workspace [data-testid="stChatInput"] textarea::placeholder { color: #6a597f; }
+
+.st-key-demo_workspace [data-testid="stChatInputSubmitButton"] {
+  border: 1px solid #a478ae;
+  border-radius: 3px;
+  background: #f5c9e9;
+  color: #4f3373;
+  box-shadow: 0 2px 0 #ac80ba;
+}
+
+.st-key-demo_workspace [data-testid="stChatInputSubmitButton"] svg {
+  display: none;
+}
+
+.st-key-demo_workspace [data-testid="stChatInputSubmitButton"]::after {
+  content: "";
+  width: 1.05rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 0, 22% 0, 22% 14%, 45% 14%, 45% 30%, 72% 30%, 72% 43%, 100% 43%, 100% 57%, 72% 57%, 72% 70%, 45% 70%, 45% 86%, 22% 86%, 22% 100%, 0 100%);
+}
+
+.st-key-demo_workspace [data-testid="stChatInputSubmitButton"]:disabled {
+  color: #86699a;
+  background: #f4d6ec;
+}
+
+.st-key-demo_workspace [data-testid="stChatInputSubmitButton"]:not(:disabled):hover {
+  background: #fbdaf1;
+}
+
+.st-key-demo_workspace [data-testid="stChatInputSubmitButton"]:not(:disabled):active {
+  translate: 0 2px;
+  box-shadow: none;
+}
+
+.st-key-demo_workspace .st-key-demo_conversation [data-testid="stCaptionContainer"] {
+  max-width: 100%;
+  text-align: center;
+}
+
+.st-key-demo_workspace .st-key-demo_conversation [data-testid="stCaptionContainer"] p {
+  color: #6f6080;
+  line-height: 1.55;
+}
+
+.st-key-demo_workspace .st-key-demo_conversation [data-testid="stAlert"] { border-radius: var(--room-radius); }
+
+@keyframes room-idle {
+  58% { translate: 0 -1px; }
+  70% { translate: 0 0; }
+}
+
+@keyframes room-stroll {
+  30% { translate: .55rem -.24rem; }
+  54% { translate: 1.25rem -.5rem; }
+  74% { translate: .6rem -.15rem; }
+  to { translate: 0 0; }
+}
+
+@keyframes room-message-arrive {
+  from { opacity: .48; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 640px) {
+  .st-key-demo_workspace .st-key-demo_conversation [data-testid="stVerticalBlockBorderWrapper"]:has(.st-key-demo_log) {
+    height: 19rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-key-demo_workspace .demo-room-actor.is-strolling,
+  .st-key-demo_workspace .demo-room-actor .demo-room-child,
+  .st-key-demo_workspace .st-key-demo_log [data-testid="stChatMessage"] { animation: none; }
+}
