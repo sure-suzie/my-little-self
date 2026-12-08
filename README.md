@@ -4,7 +4,7 @@
 
 这个项目尝试把一个人的童年兴趣、性格和明确确认过的经历，转化为一个可以交谈的 7–9 岁童年角色。用户进入像素房间，与小时候的自己谈日常、分享想法，也可以一起想象故事。
 
-**在线体验**：[打开童年自我 Agent]((https://my-little-self-afcdu9iifbafac6o66vjzg.streamlit.app/))
+**在线体验**：[打开童年自我 Agent](https://my-little-self-afcdu9iifbafac6o66vjzg.streamlit.app/)
 
 ## 项目灵感与设计目标
 
